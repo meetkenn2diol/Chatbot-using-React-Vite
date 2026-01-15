@@ -1,0 +1,57 @@
+/* chatInput popup*/
+
+/* Tooltip (fully detached from layout) */
+.chat-input-tooltip-container {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+
+    background-color: rgb(167, 255, 201);
+    padding: 8px;
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+
+    z-index: 1000;
+
+    opacity: 0;
+    pointer-events: none;
+    /* Prevents interacting with it while invisible */
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    transform: translateX(-50%) translateY(-8px);
+}
+
+/* 🔻 Arrow */
+.chat-input-tooltip-container::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid rgb(167, 255, 201);
+}
+
+.chat-input-question {
+    margin: 4px;
+    padding: 4px 8px;
+    border-bottom: 1px solid black;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+/* Show tooltip when the container state changes */
+.chat-input-container:hover .chat-input-tooltip-container,
+.chat-input-container:active .chat-input-tooltip-container,
+.chat-input-container:focus-within .chat-input-tooltip-container {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(-16px);
+}
